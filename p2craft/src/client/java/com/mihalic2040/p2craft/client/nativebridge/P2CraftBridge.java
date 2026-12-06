@@ -13,6 +13,8 @@ public final class P2CraftBridge {
 
     private P2CraftBridge() {}
 
+
+
     private interface NativeApi extends Library {
 
         int Connect();
@@ -24,6 +26,11 @@ public final class P2CraftBridge {
         void FreeString(Pointer ptr);
 
         int Disconnect();
+
+        Pointer GetInfo();
+
+        int Protect(String tunnelAddr);
+        int Unprotect();
     }
 
     private static final class NativeHolder {
@@ -119,6 +126,21 @@ public final class P2CraftBridge {
         }
     }
 
+    public static String getInfo() {
+        Pointer ptr = NativeHolder.INSTANCE.GetInfo();
+
+        if (ptr == null) {
+            return null;
+        }
+
+        try {
+            return ptr.getString(0, StandardCharsets.UTF_8.name());
+        } finally {
+            NativeHolder.INSTANCE.FreeString(ptr);
+        }
+    }
+    public static int protect(String tunnelAddr) { return NativeHolder.INSTANCE.Protect(tunnelAddr); }
+    public static int unprotect() { return NativeHolder.INSTANCE.Unprotect(); }
     // Stops the P2Craft node.
     public static int disconnect() {
         return NativeHolder.INSTANCE.Disconnect();

@@ -61,6 +61,7 @@ func (p *TCPProxy) handleConnection(conn net.Conn) {
 		p.remote,
 		MinecraftProtocol,
 	)
+
 	log.Println("remote", p.remote)
 	if err != nil {
 		log.Printf("[PROXY] Failed to open stream: %v", err)

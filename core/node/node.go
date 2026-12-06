@@ -46,7 +46,7 @@ func NewNode(server bool, priv_key_path string) *Node {
 	}
 
 	connmgr, err := connmgr.NewConnManager(
-		50,  // Lowwater
+		16,  // Lowwater
 		150, // HighWater,
 		connmgr.WithGracePeriod(time.Minute),
 	)
