@@ -3,6 +3,7 @@ package com.mihalic2040.p2craft.client;
 import com.mihalic2040.p2craft.client.command.P2CraftCommand;
 import com.mihalic2040.p2craft.client.connection.P2CraftConnectionManager;
 import com.mihalic2040.p2craft.client.nativebridge.P2CraftBridge;
+import com.mihalic2040.p2craft.client.sign.SignLinkHandler;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -36,6 +37,8 @@ public class P2craftClient implements ClientModInitializer {
 
 		ClientPlayConnectionEvents.DISCONNECT.register(
 				(handler, client) -> P2CraftConnectionManager.onLeave());
+
+		SignLinkHandler.register();
 
 		LOGGER.info("P2Craft node started successfully.");
 	}

@@ -1,3 +1,10 @@
-1. Gracefull shutdown of connections when HOLE is closed.
-2. Add fabric desc and pic.
-3. Add github CI to build docker image 
+1. Clean up.
+Add support for Voice chat mods.
+Waxed Sign Hyperlinks client-side navigation between P2Craft peers.
+
+
+setblock ~ ~1 ~ minecraft:oak_sign{is_waxed:1b,front_text:{messages:['{"text":"GOLDEN ERA","color":"gold","bold":true,"clickEvent":{"action":"suggest_command","value":"/p2craft connect 12D3KooWSY32jMMcRHa2JLK3n7WqA8GXk2RtQfRaHrd2UhjL3JKX.p2p"}}','{"text":"[JOIN]","color":"aqua","bold":true}','""','""']}} replace
+
+
+/p2craft connect 12D3KooWSY32jMMcRHa2JLK3n7WqA8GXk2RtQfRaHrd2UhjL3JKX.p2p
+
