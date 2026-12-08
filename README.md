@@ -60,6 +60,21 @@ HOLE_PRIV_KEY=../data/private.key HOLE_TARGET_ADDR=127.0.0.1:25565 ./build/hole
 
 ## Features
 
+Client commands. `/p2craft` prints local bridge information. `/p2craft connect <peer-id>.p2p` opens a connection confirmation screen. 
+
+Waxed sign links. The client recognizes P2Craft links embedded in waxed signs. Interacting with a sign containing a suggest_command click event for `/p2craft connect <peer-id>.p2p` opens the same connection confirmation screen. 
+This works on ANY server core! 100% client side.
+
+Example, use command block:
+```setblock ~ ~1 ~ minecraft:oak_sign{is_waxed:1b,front_text:{messages:['{"text":"GOLDEN ERA","color":"gold","bold":true,"clickEvent":{"action":"suggest_command","value":"/p2craft connect 12D3KooWSY32jMMcRHa2JLK3n7WqA8GXk2RtQfRaHrd2UhjL3JKX.p2p"}}','{"text":"[JOIN]","color":"aqua","bold":true}','""','""']}} replace
+```
+Replace with your addres.
+Server mush support. 
+```
+#server.properties
+accept-trasnfers=true
+```
+
 Everything below is implemented in `core/` 
 
 - **Peer addressing by libp2p peer ID.** Servers use a persistent Ed25519 identity. Clients generate a new ephemeral identity on every launch.
