@@ -66,7 +66,8 @@ Waxed sign links. The client recognizes P2Craft links embedded in waxed signs. I
 This works on ANY server core! 100% client side.
 
 Example, use command block:
-```setblock ~ ~1 ~ minecraft:oak_sign{is_waxed:1b,front_text:{messages:['{"text":"GOLDEN ERA","color":"gold","bold":true,"clickEvent":{"action":"suggest_command","value":"/p2craft connect 12D3KooWSY32jMMcRHa2JLK3n7WqA8GXk2RtQfRaHrd2UhjL3JKX.p2p"}}','{"text":"[JOIN]","color":"aqua","bold":true}','""','""']}} replace
+```
+setblock ~ ~1 ~ minecraft:oak_sign{is_waxed:1b,front_text:{messages:['{"text":"GOLDEN ERA","color":"gold","bold":true,"clickEvent":{"action":"suggest_command","value":"/p2craft connect 12D3KooWSY32jMMcRHa2JLK3n7WqA8GXk2RtQfRaHrd2UhjL3JKX.p2p"}}','{"text":"[JOIN]","color":"aqua","bold":true}','""','""']}} replace
 ```
 Replace with your addres.
 Server mush support. 
